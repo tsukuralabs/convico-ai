@@ -54,6 +54,7 @@ app.post("/api/chat/stream", (req, res) => {
   res.setHeader("Content-Type", "text/event-stream");
   res.setHeader("Cache-Control", "no-cache");
   res.setHeader("Connection", "keep-alive");
+  res.setHeader("X-Accel-Buffering", "no");
   res.flushHeaders?.();
 
   // Flatten script into a queue of SSE events
@@ -159,6 +160,6 @@ app.get("/api/debug/seed-messages", (req, res) => {
   res.json({ messages });
 });
 
-app.listen(PORT, () => {
-  console.log(`Convico Mock SSE Server running on http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Convico Mock SSE Server running on http://0.0.0.0:${PORT}`);
 });
