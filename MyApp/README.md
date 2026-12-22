@@ -1,5 +1,7 @@
 # Convico AI — Interactive Story Reader
 
+## VIDEOS ---> assets.
+
 A React Native interactive storytelling app where users can explore stories, chat with characters, make decisions, and continue their playthroughs across sessions.
 
 Built with **React Native 0.84.1, TypeScript, Redux Toolkit, OP-SQLite, and Express.js**.
