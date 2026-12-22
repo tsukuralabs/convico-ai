@@ -318,3 +318,133 @@ Google Antigravity (Gemini) assisted with:
 - Implementing Android keyboard handling.
 - Writing and configuring Jest tests.
 - Drafting and refining project documentation.
+
+## Android APK Installation
+
+### Download and Install
+
+The Android application is available as an installable APK.
+
+**APK location:**
+
+`MyApp/android/app/build/outputs/apk/release/app-release.apk`
+
+1. Download or copy the APK to your Android device.
+2. Open the APK using the Files application.
+3. Allow installation from unknown sources if prompted.
+4. Tap **Install**.
+5. Launch Convico AI after installation.
+
+### Build the APK Locally
+
+Navigate to the frontend directory:
+
+```bash
+cd MyApp
+```
+
+Build the release APK:
+
+```bash
+cd android
+./gradlew assembleRelease
+```
+
+The generated APK will be available at:
+
+```text
+MyApp/android/app/build/outputs/apk/release/app-release.apk
+```
+
+### Mock Server Setup
+
+Navigate to the mock server directory:
+
+```bash
+cd convico-mock-server
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the mock server:
+
+```bash
+npm start
+```
+
+If no start script is configured:
+
+```bash
+node server.js
+```
+
+### API Configuration
+
+Configure the frontend API base URL to point to the running mock server.
+
+- **Android Emulator:** `http://10.0.2.2:3000`
+- **Physical Android Device:** `http://YOUR_COMPUTER_IP:3000`
+
+Ensure the mock server and Android device are connected to the same network when using a physical device.
+
+## Automated Testing
+
+The application uses **Jest** for automated testing.
+
+### Run All Tests
+
+Navigate to the frontend directory:
+
+```bash
+cd MyApp
+```
+
+Execute all test cases:
+
+```bash
+npm test -- --watchAll=false
+```
+
+### Run Tests with Coverage
+
+```bash
+npm test -- --coverage --watchAll=false
+```
+
+This generates a coverage report covering:
+
+- Statements
+- Branches
+- Functions
+- Lines
+
+### View Coverage Report
+
+After executing the coverage command, open:
+
+```bash
+open coverage/lcov-report/index.html
+```
+
+**Coverage report location:**
+
+`MyApp/coverage/lcov-report/index.html`
+
+### Run Lint Checks
+
+```bash
+npm run lint
+```
+
+### Available Test Commands
+
+| Command | Description |
+|---|---|
+| `npm test` | Run Jest in watch mode |
+| `npm test -- --watchAll=false` | Run all tests once |
+| `npm test -- --coverage --watchAll=false` | Run tests and generate coverage |
+| `npm run lint` | Run ESLint checks |
